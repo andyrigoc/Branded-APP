@@ -1,0 +1,506 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #ffffff;
+  color: #111;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* HEADER */
+.header {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 14px 12px 8px;
+}
+
+.client-input {
+  width: 72%;
+  max-width: 470px;
+  min-height: 54px;
+  padding: 10px 16px;
+  border: 1px solid #cfcfcf;
+  border-radius: 14px;
+  text-align: center;
+  font-size: 17px;
+  outline: none;
+  background: #fff;
+  color: #6f6f6f;
+}
+
+/* CAMERA AREA */
+.main {
+  position: relative;
+  width: 100%;
+  height: 34vh;
+  min-height: 260px;
+  background: #f3f3f3;
+  border-top: 1px solid #efefef;
+  border-bottom: 1px solid #efefef;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+  background: #000;
+}
+
+.closeCam {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.9);
+  color: #fff;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  cursor: pointer;
+  z-index: 40;
+  user-select: none;
+}
+
+/* CENTER TARGET */
+.c-virtual-try-on-photo {
+  width: 80px;
+  height: 80px;
+  position: absolute;
+  top: 72%;
+  left: 54%;
+  transform: translate(-50%, -50%);
+  display: none;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.c-virtual-try-on-photo .circle {
+  position: absolute;
+  top: 8%;
+  left: 8%;
+  right: 8%;
+  bottom: 8%;
+  border-radius: 50%;
+  background-color: #666;
+  opacity: 1;
+  transition: all 0.25s;
+}
+
+.c-virtual-try-on-photo .ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 50%;
+  border: 2px solid #666;
+  opacity: 0.8;
+  transition: all 0.25s;
+}
+
+.c-virtual-try-on-photo.active {
+  display: block;
+}
+
+.c-virtual-try-on-photo.flash .ring {
+  opacity: 1;
+  transform: scale(0.92);
+}
+
+.c-virtual-try-on-photo.flash .circle {
+  opacity: 0.5;
+  transform: scale(0.92);
+}
+
+/* BACK */
+.back {
+  display: none;
+  padding: 12px 14px 0;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* GALLERY */
+.gallery {
+  display: none;
+  padding: 12px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding-bottom: 140px;
+}
+
+.gallery.active {
+  display: grid;
+}
+
+@keyframes gallery-items-animation {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+    filter: hue-rotate(180deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: hue-rotate(0deg);
+  }
+}
+
+.img-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f2f2f2;
+  border: 1px solid #ececec;
+  animation: gallery-items-animation 500ms ease-out both;
+}
+
+.img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+  transition: all 0.3s linear;
+}
+
+.img-box img:hover {
+  filter: brightness(0.82);
+  transform: scale(0.98);
+}
+
+.delete-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.88);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 5;
+  user-select: none;
+}
+
+/* GALLERY ICON */
+.folder-wrap {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.folder-label {
+  font-size: 13px;
+  color: #111;
+}
+
+.folder-ui {
+  background-color: #d3eafd;
+  position: relative;
+  width: 92px;
+  height: 64px;
+  display: block;
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+  border-bottom-left-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.folder-tab {
+  position: absolute;
+  height: 10px;
+  left: 0;
+  bottom: 100%;
+  display: block;
+  width: 40%;
+  border-top-left-radius: 8px;
+  background-color: inherit;
+}
+
+.folder-tab::after {
+  content: "";
+  position: absolute;
+  display: block;
+  top: 0;
+  left: calc(100% - 10px);
+  border-bottom: 10px solid #d3eafd;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+}
+
+.folder-icn {
+  padding-top: 12px;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.downloading {
+  width: 30px;
+  height: 32px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.custom-arrow {
+  width: 14px;
+  height: 14px;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  margin-left: -7px;
+  background-color: #fff;
+  animation-name: downloading;
+  animation-duration: 1.5s;
+  animation-iteration-count: infinite;
+}
+
+.custom-arrow::after {
+  content: "";
+  position: absolute;
+  display: block;
+  top: 100%;
+  left: -9px;
+  border-top: 15px solid #fff;
+  border-left: 16px solid transparent;
+  border-right: 16px solid transparent;
+}
+
+.bar {
+  width: 30px;
+  height: 4px;
+  background-color: #fff;
+  margin: 0 auto;
+}
+
+@keyframes downloading {
+  0% {
+    top: 0;
+    opacity: 1;
+  }
+  50% {
+    top: 110%;
+    opacity: 0;
+  }
+  52% {
+    top: -110%;
+    opacity: 0;
+  }
+  100% {
+    top: 0;
+    opacity: 1;
+  }
+}
+
+/* CAMERA BUTTON */
+.controls {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 20;
+}
+
+.outer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  cursor: pointer;
+  user-select: none;
+}
+
+.body-camera {
+  background-color: white;
+  border-radius: 30%;
+  width: 5.8rem;
+  height: 5.8rem;
+  position: relative;
+  box-shadow: 1px 1px 6px 1px slategrey;
+}
+
+.red {
+  border-radius: 50%;
+  background-color: crimson;
+  width: 8px;
+  height: 8px;
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  margin: 4px;
+}
+
+.flash-top {
+  width: 20%;
+  height: 8px;
+  border-radius: 25% / 30%;
+  background-color: #ccc;
+  box-shadow: inset 1px 1px 6px 1px slategrey;
+  position: absolute;
+  right: 15%;
+  top: 10%;
+}
+
+.back-camera {
+  background-color: #b7b3c1;
+  height: 45%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  margin: 25% 0;
+}
+
+.cam {
+  border: 6px solid white;
+  background-image: linear-gradient(to top, #8612fe 0%, #04b7fa 100%);
+  border-radius: 50%;
+  position: absolute;
+  top: 18%;
+  left: 18%;
+  width: 3.7rem;
+  height: 3.7rem;
+  box-shadow: 0 0 0 1px slategrey;
+}
+
+.lens {
+  border-radius: 50%;
+  width: 2.05rem;
+  height: 2.05rem;
+  background-image: linear-gradient(to top, #3807ac 0%, #1059d8 100%);
+  position: absolute;
+  top: 22.5%;
+  left: 22.5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.focus-lens {
+  width: 60%;
+  height: 60%;
+  background: #222;
+  border-radius: 50%;
+  position: absolute;
+  top: 20%;
+  left: 20%;
+}
+
+.shine {
+  border: solid 3px white;
+  border-color: #fff transparent transparent transparent;
+  border-radius: 50% / 8px 3px 0 0;
+  position: absolute;
+  left: 55%;
+  top: 25%;
+  transform: rotate(45deg);
+}
+
+/* LIGHTBOX */
+.lightbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  z-index: 200;
+}
+
+.lightbox.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lb-content {
+  background-color: #e6e6e6;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 1em;
+  max-height: 90%;
+  max-width: 92%;
+  padding: 1rem;
+  position: relative;
+  border-radius: 12px;
+}
+
+.lb-img {
+  object-fit: contain;
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  max-height: 70vh;
+  height: auto;
+  border-radius: 8px;
+}
+
+.close {
+  background-color: #e6e6e6;
+  color: #333;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  line-height: 1;
+  text-align: center;
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.close::before {
+  background-color: rgba(0, 0, 0, 0.92);
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+@media (min-width: 768px) {
+  .gallery {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
