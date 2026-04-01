@@ -40,7 +40,11 @@
 
   <div class="back" id="backBtn">← Back</div>
 
-  <div class="gallery" id="gallery"></div>
+  <div class="gallery-wrapper" id="galleryWrapper">
+    <button class="gallery-arrow gallery-arrow-left" id="galleryLeft">&#10094;</button>
+    <div class="gallery" id="gallery"></div>
+    <button class="gallery-arrow gallery-arrow-right" id="galleryRight">&#10095;</button>
+  </div>
 
   <div class="folder-wrap">
     <div class="folder-ui" id="openGalleryBtn">
@@ -68,6 +72,32 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WORKFLOW -->
+  <div class="workflow-section">
+    <h3 class="workflow-title">Workflow</h3>
+    <div class="workflow-row">
+      <div class="step" data-step="0" data-color="#76c7ff" data-text="black">Inizio</div>
+      <div class="step" data-step="1" data-color="#E40303">Warehouse</div>
+      <div class="step" data-step="2" data-color="#FF8C00">Queue</div>
+      <div class="step" data-step="3" data-color="#FFED00" data-text="black">Production</div>
+      <div class="step" data-step="4" data-color="#008026">Completed</div>
+      <div class="step" data-step="5" data-color="#24408E">Collect</div>
+      <div class="step" data-step="6" data-color="#732982">Delivered</div>
+      <div class="step" data-step="7" data-color="#FF00AA" data-text="black">Paid</div>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRM POPUP -->
+  <div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-box">
+      <p class="confirm-text">Eliminare questa foto?</p>
+      <div class="confirm-btns">
+        <button class="confirm-yes" id="confirmYes">Elimina</button>
+        <button class="confirm-no" id="confirmNo">Annulla</button>
       </div>
     </div>
   </div>

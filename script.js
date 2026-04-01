@@ -9,6 +9,9 @@ const lightboxImg = document.getElementById("lightboxImg");
 const lightboxClose = document.getElementById("lightboxClose");
 const openCameraBtn = document.getElementById("openCameraBtn");
 const openGalleryBtn = document.getElementById("openGalleryBtn");
+const galleryWrapper = document.getElementById("galleryWrapper");
+const galleryLeft = document.getElementById("galleryLeft");
+const galleryRight = document.getElementById("galleryRight");
 
 let stream = null;
 
@@ -150,25 +153,102 @@ function refreshAnimationOrder() {
   });
 }
 
+const confirmOverlay = document.getElementById("confirmOverlay");
+const confirmYes = document.getElementById("confirmYes");
+const confirmNo = document.getElementById("confirmNo");
+let pendingDeleteSrc = null;
+let pendingDeleteEl = null;
+
 function deleteImage(src, element) {
-  const confirmDelete = confirm("Delete this image?");
-  if (!confirmDelete) return;
-
-  let savedImages = JSON.parse(localStorage.getItem("gallery")) || [];
-  savedImages = savedImages.filter((item) => item !== src);
-  localStorage.setItem("gallery", JSON.stringify(savedImages));
-
-  element.remove();
-  refreshAnimationOrder();
-  closeLightbox();
+  pendingDeleteSrc = src;
+  pendingDeleteEl = element;
+  confirmOverlay.classList.add("open");
 }
 
+confirmYes.addEventListener("click", () => {
+  if (pendingDeleteSrc && pendingDeleteEl) {
+    let savedImages = JSON.parse(localStorage.getItem("gallery")) || [];
+    savedImages = savedImages.filter((item) => item !== pendingDeleteSrc);
+    localStorage.setItem("gallery", JSON.stringify(savedImages));
+    pendingDeleteEl.remove();
+    refreshAnimationOrder();
+    closeLightbox();
+  }
+  closeConfirm();
+});
+
+confirmNo.addEventListener("click", closeConfirm);
+
+confirmOverlay.addEventListener("click", (e) => {
+  if (e.target === confirmOverlay) closeConfirm();
+});
+
+function closeConfirm() {
+  confirmOverlay.classList.remove("open");
+  pendingDeleteSrc = null;
+  pendingDeleteEl = null;
+}
+
+galleryLeft.addEventListener("click", () => {
+  gallery.scrollBy({ left: -260, behavior: "smooth" });
+});
+
+galleryRight.addEventListener("click", () => {
+  gallery.scrollBy({ left: 260, behavior: "smooth" });
+});
+
 function openFolder() {
-  gallery.classList.add("active");
+  galleryWrapper.classList.add("active");
   backBtn.style.display = "block";
 }
 
 function closeFolder() {
-  gallery.classList.remove("active");
+  galleryWrapper.classList.remove("active");
   backBtn.style.display = "none";
 }
+
+/* WORKFLOW */
+(function initWorkflow() {
+  const steps = document.querySelectorAll(".step");
+  const saved = JSON.parse(localStorage.getItem("workflowSteps")) || [];
+
+  steps.forEach((step) => {
+    const idx = step.getAttribute("data-step");
+    if (saved.includes(idx)) {
+      activateStep(step);
+    }
+
+    step.addEventListener("click", () => {
+      if (step.classList.contains("active")) {
+        deactivateStep(step);
+      } else {
+        activateStep(step);
+      }
+      saveWorkflow();
+    });
+  });
+
+  function activateStep(step) {
+    const color = step.getAttribute("data-color");
+    const txt = step.getAttribute("data-text") || "#fff";
+    step.classList.add("active");
+    step.style.background = color;
+    step.style.color = txt;
+  }
+
+  function deactivateStep(step) {
+    step.classList.remove("active");
+    step.style.background = "#f2f2f2";
+    step.style.color = "black";
+  }
+
+  function saveWorkflow() {
+    const active = [];
+    steps.forEach((s) => {
+      if (s.classList.contains("active")) {
+        active.push(s.getAttribute("data-step"));
+      }
+    });
+    localStorage.setItem("workflowSteps", JSON.stringify(active));
+  }
+})();
